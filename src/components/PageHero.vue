@@ -13,10 +13,11 @@ import spoolLeft from '../../assets/optimized/hero/spool-left.webp'
 import spoolRight from '../../assets/optimized/hero/spool-right.webp'
 import shadowLeft from '../../assets/optimized/hero/shadow-left.webp'
 import shadowRight from '../../assets/optimized/hero/shadow-right.webp'
-import sale from '../../assets/SVG/Sale.svg'
+import sale from '../../assets/optimized/Sale.svg'
 import { hero } from '../data/content.js'
 import { useHeroAnimation } from '../composables/useHeroAnimation.js'
 import { useTreeLights } from '../composables/useTreeLights.js'
+import { useWideImage } from '../composables/useWideImage.js'
 
 // До 768px котушки вже є в шарі товарів, тож окремі файли не завантажуються
 const EMPTY_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
@@ -25,6 +26,7 @@ const mobileOnly = '(max-width: 767.98px)'
 const bannerRef = useTemplateRef('banner')
 useHeroAnimation(bannerRef)
 useTreeLights(bannerRef)
+const { pageLoaded, wideMedia } = useWideImage()
 </script>
 
 <template>
@@ -35,7 +37,8 @@ useTreeLights(bannerRef)
   >
     <picture>
       <source
-        media="(min-width: 2561px)"
+        v-if="pageLoaded"
+        :media="wideMedia"
         :srcset="clear4840"
         width="4840"
         height="897"

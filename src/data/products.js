@@ -1,8 +1,8 @@
-import deye from '../../assets/products/deye-sun-12k.png'
-import asus from '../../assets/products/asus-rog-strix-xg259cms.png'
-import crealityPla from '../../assets/products/creality-pla-silky-shine.png'
-import crealityK1Max from '../../assets/products/creality-k1-max.png'
-import artlinePc from '../../assets/products/artline-gaming-x81white.png'
+import deye from '../../assets/optimized/products/deye-sun-12k.webp'
+import asus from '../../assets/optimized/products/asus-rog-strix-xg259cms.webp'
+import crealityPla from '../../assets/optimized/products/creality-pla-silky-shine.webp'
+import crealityK1Max from '../../assets/optimized/products/creality-k1-max.webp'
+import artlinePc from '../../assets/optimized/products/artline-gaming-x81white.webp'
 import { productUrls } from './links.js'
 
 // Слайдер «Wybrane oferty»
