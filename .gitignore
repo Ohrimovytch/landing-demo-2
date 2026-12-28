@@ -13,3 +13,6 @@ node_modules/
 !/assets/WEBP/Banner_4840_clear.webp
 /assets/WEBP/*_original.webp
 /assets/WEBP/*_no filament.webp
+
+# Скриншоти перевірки сторінки
+/audit-screenshots/

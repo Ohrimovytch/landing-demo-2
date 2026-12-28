@@ -80,6 +80,13 @@ import { headings, labels } from '../data/content.js'
   height: 100%;
 }
 
+/* Щоб «Akumulatory» не впиралося в зображення */
+@media (max-width: 389.98px) {
+  .category {
+    padding: 8px 8px 8px 12px;
+  }
+}
+
 @media (min-width: 768px) {
   .categories {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -100,6 +107,13 @@ import { headings, labels } from '../data/content.js'
 
   .category {
     padding: 12px 20px 12px 24px;
+  }
+}
+
+/* Шість кнопок у ряд, доки контейнер не досяг повної ширини */
+@media (min-width: 1440px) and (max-width: 1535.98px) {
+  .category {
+    padding: 12px 16px 12px 20px;
   }
 }
 </style>
