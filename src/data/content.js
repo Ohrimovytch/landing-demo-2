@@ -22,6 +22,8 @@ export const labels = {
   newTab: '(otwiera się w nowej karcie)',
   previous: 'Poprzednia oferta',
   next: 'Następna oferta',
+  pause: 'Wstrzymaj automatyczne przewijanie',
+  play: 'Włącz automatyczne przewijanie',
   offer: 'Oferta',
   of: 'z',
 }

@@ -1,10 +1,17 @@
 <script setup>
+import { useTemplateRef } from 'vue'
+import { useWordReveal } from '../composables/useWordReveal.js'
 import { about, headings } from '../data/content.js'
+
+useWordReveal(useTemplateRef('text'))
 </script>
 
 <template>
   <section :aria-label="headings.about">
-    <p class="about">
+    <p
+      ref="text"
+      class="about"
+    >
       {{ about }}
     </p>
   </section>

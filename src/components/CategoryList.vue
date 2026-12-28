@@ -48,16 +48,26 @@ import { headings, labels } from '../data/content.js'
   height: 64px;
   padding: 8px 10px 8px 14px;
   border: 1px solid var(--color-pill-border);
-  border-radius: var(--radius-pill);
-  background: radial-gradient(circle at 80% 50%, var(--color-pill-shade), transparent 60%) var(--color-pill);
+  border-radius: 115px;
+
+  /* Градієнт окремо від кольору: він не інтерполюється, плавно змінюється лише колір */
+  background-color: var(--pill-bg);
+  background-image: radial-gradient(
+    66.32% 101.15% at 76.58% 54.25%,
+    rgb(28 10 12 / 0.45) 0%,
+    rgb(65 39 42 / 0) 100%
+  );
   font-family: var(--font-display);
   font-size: clamp(0.75rem, 3.6vw, 0.875rem);
   font-weight: 700;
   text-decoration: none;
+  transition: background-color 0.25s ease;
 }
 
-.category:hover {
-  background-color: var(--color-pill-hover);
+@media (hover: hover) {
+  .category:hover {
+    background-color: var(--pill-bg-hover);
+  }
 }
 
 .category:active {
