@@ -1,20 +1,22 @@
 <script setup>
 import { useTemplateRef } from 'vue'
-import bgMobile375 from '../../assets/hero/optimized/bg-mobile-375.webp'
-import bgMobile750 from '../../assets/hero/optimized/bg-mobile-750.webp'
-import productsMobile375 from '../../assets/hero/optimized/fg-products-375.webp'
-import productsMobile750 from '../../assets/hero/optimized/fg-products-750.webp'
-import clear1920 from '../../assets/hero/animations/Banner_1920_clear.webp'
-import clear2560 from '../../assets/hero/animations/Banner_2560_clear.webp'
-import clear4840 from '../../assets/WEBP/Banner_4840_clear.webp'
-import products from '../../assets/hero/animations/fg-products.webp.webp'
-import spoolLeft from '../../assets/hero/animations/Filament_1.webp'
-import spoolRight from '../../assets/hero/animations/Filament_2.webp'
-import shadowLeft from '../../assets/hero/animations/Shadow_1.webp'
-import shadowRight from '../../assets/hero/animations/Shadow_2.webp'
+import bgMobile375 from '../../assets/optimized/hero/bg-mobile-375.webp'
+import bgMobile750 from '../../assets/optimized/hero/bg-mobile-750.webp'
+import productsMobile375 from '../../assets/optimized/hero/fg-products-mobile-375.webp'
+import productsMobile750 from '../../assets/optimized/hero/fg-products-mobile-750.webp'
+import clear1920 from '../../assets/optimized/hero/bg-1920.webp'
+import clear2560 from '../../assets/optimized/hero/bg-2560.webp'
+import clear4840 from '../../assets/optimized/hero/bg-4840.webp'
+import products1920 from '../../assets/optimized/hero/fg-products-1920.webp'
+import products2560 from '../../assets/optimized/hero/fg-products-2560.webp'
+import spoolLeft from '../../assets/optimized/hero/spool-left.webp'
+import spoolRight from '../../assets/optimized/hero/spool-right.webp'
+import shadowLeft from '../../assets/optimized/hero/shadow-left.webp'
+import shadowRight from '../../assets/optimized/hero/shadow-right.webp'
 import sale from '../../assets/SVG/Sale.svg'
 import { hero } from '../data/content.js'
 import { useHeroAnimation } from '../composables/useHeroAnimation.js'
+import { useTreeLights } from '../composables/useTreeLights.js'
 
 // До 768px котушки вже є в шарі товарів, тож окремі файли не завантажуються
 const EMPTY_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
@@ -22,6 +24,7 @@ const mobileOnly = '(max-width: 767.98px)'
 
 const bannerRef = useTemplateRef('banner')
 useHeroAnimation(bannerRef)
+useTreeLights(bannerRef)
 </script>
 
 <template>
@@ -69,10 +72,16 @@ useHeroAnimation(bannerRef)
           width="750"
           height="1236"
         >
+        <source
+          media="(min-width: 1921px)"
+          :srcset="products2560"
+          width="2560"
+          height="897"
+        >
         <img
           class="hero__products"
-          :src="products"
-          width="4840"
+          :src="products1920"
+          width="1920"
           height="897"
           alt=""
         >
@@ -272,13 +281,16 @@ useHeroAnimation(bannerRef)
     height: auto;
   }
 
-  /* Шар 4840 × 897 по центру. У файлі є й котушки з тінями, тож лишаємо
-     тільки контур принтера, монітора та інвертора */
+  /* Місце шару 4840 × 897 по центру; файли містять його середину шириною 1920 або
+     2560px. Там є й котушки з тінями, тож лишаємо тільки контур принтера, монітора
+     та інвертора */
   .hero__products {
     inset: 0 auto auto -76.04%;
     width: 252.08%;
     height: auto;
     max-width: none;
+    aspect-ratio: 4840 / 897;
+    object-fit: contain;
     clip-path: polygon(
       48.86% 39.69%, 50.21% 23.86%, 56.16% 23.52%, 56.36% 29.88%, 56.36% 45.93%, 60.54% 48.27%,
       60.54% 17.28%, 66.9% 17.5%, 66.9% 61.09%, 64.36% 61.09%, 64.36% 78.6%, 62.15% 78.6%,
