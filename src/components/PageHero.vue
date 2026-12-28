@@ -22,9 +22,9 @@ import { useHeroAnimation } from '../composables/useHeroAnimation.js'
 import { useTreeLights } from '../composables/useTreeLights.js'
 import { useWideImage } from '../composables/useWideImage.js'
 
-// До 768px котушки вже є в шарі товарів, тож окремі файли не завантажуються
+// До 600px котушки вже є в шарі товарів, тож окремі файли не завантажуються
 const EMPTY_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
-const mobileOnly = '(max-width: 767.98px)'
+const mobileOnly = '(max-width: 599.98px)'
 
 const bannerRef = useTemplateRef('banner')
 useHeroAnimation(bannerRef)
@@ -53,7 +53,7 @@ const { pageLoaded, wideMedia } = useWideImage()
         height="897"
       >
       <source
-        media="(min-width: 768px)"
+        media="(min-width: 600px)"
         :srcset="clear1920"
         width="1920"
         height="897"
@@ -258,7 +258,7 @@ const { pageLoaded, wideMedia } = useWideImage()
   height: auto;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 600px) {
   .hero {
     aspect-ratio: 1920 / 897;
   }
@@ -283,7 +283,7 @@ const { pageLoaded, wideMedia } = useWideImage()
 }
 
 /* Координати шарів у відсотках від банера 1920 × 897 */
-@media (min-width: 768px) {
+@media (min-width: 600px) {
   .hero__scene {
     inset: 50% auto auto 50%;
     width: 100%;

@@ -6,12 +6,12 @@ import vue from '@vitejs/plugin-vue'
 // збігатися з <picture> у PageHero.vue, інакше файл завантажиться двічі
 const HERO_PRELOADS = [
   {
-    media: '(max-width: 767.98px)',
+    media: '(max-width: 599.98px)',
     sizes: '100vw',
     files: { 'bg-mobile-375.webp': '375w', 'bg-mobile-750.webp': '750w' },
   },
   {
-    media: '(min-width: 768px) and (max-width: 1920.98px)',
+    media: '(min-width: 600px) and (max-width: 1920.98px)',
     files: { 'bg-1920.webp': '1x' },
   },
   { media: '(min-width: 1921px)', files: { 'bg-2560.webp': '1x' } },
