@@ -1,10 +1,10 @@
 import { onBeforeUnmount, onMounted } from 'vue'
-import gsap from 'gsap'
 import '../styles/hero-animation.css'
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
-const TEXT = { y: 24, duration: 0.7, stagger: 0.12 }
+// Зсув знизу, px; тривалість і крок між рядками, мс
+const TEXT = { y: 24, duration: 700, stagger: 120, easing: 'cubic-bezier(0.333, 1, 0.667, 1)' }
 
 /**
  * Поява тексту банера. Щоб вимкнути, приберіть виклик у PageHero.vue:
@@ -14,37 +14,37 @@ export function useHeroAnimation(heroRef) {
   const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY)
 
   let hero = null
-  let timeline = null
+  let animations = []
   let stopped = false
 
   function play() {
     const text = [...hero.querySelectorAll('[data-hero="text"]')]
 
-    // Початкові стани gsap ставить синхронно, тому блимання між класами немає
     hero.classList.replace('hero--pending', 'hero--animating')
-    timeline = gsap.timeline({
-      onComplete: () => {
-        gsap.set(text, { clearProps: 'transform,opacity' })
-        hero.classList.remove('hero--animating')
-      },
-    })
-    timeline.from(text, {
-      y: TEXT.y,
-      opacity: 0,
-      duration: TEXT.duration,
-      stagger: TEXT.stagger,
-      ease: 'power2.out',
-    }, 0)
+    // fill: 'backwards' тримає рядок прихованим до його черги, тож блимання немає
+    animations = text.map((element, index) =>
+      element.animate(
+        [
+          { opacity: 0, transform: `translateY(${TEXT.y}px)` },
+          { opacity: 1, transform: 'translateY(0)' },
+        ],
+        {
+          duration: TEXT.duration,
+          delay: index * TEXT.stagger,
+          easing: TEXT.easing,
+          fill: 'backwards',
+        },
+      ),
+    )
+    animations.at(-1).onfinish = () => hero.classList.remove('hero--animating')
   }
 
   // Текст одразу у фінальному стані
   function finishText() {
     stopped = true
-    hero.classList.remove('hero--pending')
-    timeline?.progress(1, true)
-    timeline?.eventCallback('onComplete')?.()
-    timeline?.kill()
-    timeline = null
+    hero.classList.remove('hero--pending', 'hero--animating')
+    animations.forEach((animation) => animation.cancel())
+    animations = []
   }
 
   function onReducedMotionChange() {
