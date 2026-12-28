@@ -1,10 +1,13 @@
 <script setup>
-import banner375 from '../../assets/WEBP/Banner_375.webp'
-import banner1920 from '../../assets/WEBP/Banner_1920.webp'
-import banner2560 from '../../assets/WEBP/Banner_2560.webp'
-import banner4840 from '../../assets/WEBP/Banner_4840.webp'
-import sale from '../../assets/SVG/Sale.svg'
+import banner375 from '../../assets/optimized/Banner_375.webp'
+import banner1920 from '../../assets/optimized/Banner_1920.webp'
+import banner2560 from '../../assets/optimized/Banner_2560.webp'
+import banner4840 from '../../assets/optimized/Banner_4840.webp'
+import sale from '../../assets/optimized/Sale.svg'
 import { hero } from '../data/content.js'
+import { useWideImage } from '../composables/useWideImage.js'
+
+const { pageLoaded, wideMedia } = useWideImage()
 </script>
 
 <template>
@@ -14,7 +17,8 @@ import { hero } from '../data/content.js'
   >
     <picture>
       <source
-        media="(min-width: 2561px)"
+        v-if="pageLoaded"
+        :media="wideMedia"
         :srcset="banner4840"
         width="4840"
         height="897"

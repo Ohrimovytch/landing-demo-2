@@ -1,9 +1,9 @@
-import monitor from '../../assets/categories/WEBP/Monitor.webp'
-import gamingPc from '../../assets/categories/WEBP/PC_2.webp'
-import printer from '../../assets/categories/WEBP/3D printer.webp'
-import filament from '../../assets/categories/WEBP/Filament.webp'
-import inverter from '../../assets/categories/WEBP/Invertor.webp'
-import battery from '../../assets/categories/WEBP/Accumulator.webp'
+import monitor from '../../assets/optimized/categories/Monitor.webp'
+import gamingPc from '../../assets/optimized/categories/PC_2.webp'
+import printer from '../../assets/optimized/categories/3D printer.webp'
+import filament from '../../assets/optimized/categories/Filament.webp'
+import inverter from '../../assets/optimized/categories/Invertor.webp'
+import battery from '../../assets/optimized/categories/Accumulator.webp'
 import { categoryUrls } from './links.js'
 
 export const categories = [
