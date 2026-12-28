@@ -1,5 +1,6 @@
 import { onBeforeUnmount, onMounted } from 'vue'
 import { LIGHT_COLORS, treeLights, treeStar } from '../data/treeLights.js'
+import { trackCursor } from './useLightsCursor.js'
 import '../styles/tree-lights.css'
 
 // ── Налаштування хвилі (час у секундах) ──
@@ -13,6 +14,11 @@ const CYCLE = 9.5
 const MIN_OPACITY = 0.12
 // У скільки разів збільшується сяйво зірки на піку
 const STAR_SCALE = 1.06
+// Пульсація точки на піку: у скільки разів більшає, скільки ударів і тривалість одного.
+// PULSE_BEAT не менше 0.34, щоб не було понад 3 удари на секунду
+const PULSE_SCALE = 1.08
+const PULSE_BEATS = 2
+const PULSE_BEAT = 0.6
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
@@ -30,6 +36,22 @@ const STAR_FRAMES = [
   { offset: 1, opacity: MIN_OPACITY, transform: 'scale(1)' },
 ]
 
+// Лише розмір: яскравість веде хвиля. Перший удар збігається з піком
+const PULSE_START = RISE - PULSE_BEAT / 2
+const PULSE_FRAMES = [
+  { offset: 0, transform: 'scale(1)' },
+  ...Array.from({ length: PULSE_BEATS }, (_, beat) => [
+    { offset: (PULSE_START + beat * PULSE_BEAT) / CYCLE, transform: 'scale(1)', easing: EASING },
+    {
+      offset: (PULSE_START + (beat + 0.5) * PULSE_BEAT) / CYCLE,
+      transform: `scale(${PULSE_SCALE})`,
+      easing: EASING,
+    },
+  ]).flat(),
+  { offset: (PULSE_START + PULSE_BEATS * PULSE_BEAT) / CYCLE, transform: 'scale(1)' },
+  { offset: 1, transform: 'scale(1)' },
+]
+
 function createElement(tag, className) {
   const element = document.createElement(tag)
   element.className = className
@@ -43,8 +65,8 @@ function place(element, { x, y, size }) {
   return element
 }
 
-function createLight(light) {
-  const element = place(createElement('i', 'hero__light'), light)
+function createLight(light, className) {
+  const element = place(createElement('i', className), light)
   element.style.setProperty('--color', LIGHT_COLORS[light.color])
   return element
 }
@@ -68,6 +90,7 @@ export function useTreeLights(heroRef) {
 
   let layer = null
   let lights = []
+  let stopCursor = null
   let star = null
   let animations = []
   let observer = null
@@ -86,7 +109,10 @@ export function useTreeLights(heroRef) {
     const step = CYCLE / treeLights.length
     animations = [
       animate(star, STAR_FRAMES, 0),
-      ...lights.map((element, index) => animate(element, LIGHT_FRAMES, treeLights[index].order * step)),
+      ...lights.flatMap((element, index) => {
+        const delay = treeLights[index].order * step
+        return [animate(element, LIGHT_FRAMES, delay), animate(element, PULSE_FRAMES, delay)]
+      }),
     ]
     updatePlayback()
   }
@@ -100,11 +126,18 @@ export function useTreeLights(heroRef) {
     const hero = heroRef.value
     layer = createElement('div', 'hero__lights')
     layer.setAttribute('aria-hidden', 'true')
-    lights = treeLights.map(createLight)
+    lights = treeLights.map((light) => createLight(light, 'hero__light'))
+    // Друге сяйво над кожною точкою: його вмикає курсор, тож хвиля під ним не змінюється
+    const cursorLights = treeLights.map((light) => ({
+      x: light.x,
+      y: light.y,
+      element: createLight(light, 'hero__light hero__light--cursor'),
+    }))
     star = place(createElement('i', 'hero__light hero__light--star'), treeStar)
-    layer.append(...lights, star)
+    layer.append(...lights, ...cursorLights.map(({ element }) => element), star)
     // Над фоном, але під конфеті й товарами
     hero.querySelector('picture').after(layer)
+    stopCursor = trackCursor(hero, layer, cursorLights)
 
     start()
     reducedMotion.addEventListener('change', start)
@@ -118,6 +151,7 @@ export function useTreeLights(heroRef) {
   onBeforeUnmount(() => {
     reducedMotion.removeEventListener('change', start)
     observer?.disconnect()
+    stopCursor?.()
     stop()
     layer?.remove()
   })

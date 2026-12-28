@@ -11,28 +11,40 @@
 }
 
 .hero__light {
+  /* Сяйво ширше за саму лампочку (--size) у стільки разів */
+  --glow: 1.8;
+  --diameter: calc(var(--size) * var(--glow));
+
   position: absolute;
   top: calc(var(--y) * 1%);
   left: calc(var(--x) * 1%);
-  width: calc(var(--size) * 1%);
+  width: calc(var(--diameter) * 1%);
   aspect-ratio: 1;
 
   /* Відсотки margin рахуються від ширини шару, як і розмір */
-  margin: calc(var(--size) * -0.5%) 0 0 calc(var(--size) * -0.5%);
+  margin: calc(var(--diameter) * -0.5%) 0 0 calc(var(--diameter) * -0.5%);
   border-radius: 50%;
 
   /* Яскравість без анімації, зокрема за prefers-reduced-motion */
   opacity: 0.75;
   background: radial-gradient(
     closest-side,
-    #fff0c8,
-    var(--color) 20%,
-    color-mix(in srgb, var(--color) 35%, transparent) 48%,
+    #fff6dc,
+    var(--color) 16%,
+    color-mix(in srgb, var(--color) 55%, transparent) 32%,
+    color-mix(in srgb, var(--color) 18%, transparent) 60%,
     transparent
   );
 }
 
+/* Вимкнене, доки курсор не поруч; opacity і transform задає useLightsCursor.js */
+.hero__light--cursor {
+  opacity: 0;
+}
+
 .hero__light--star {
+  --glow: 1;
+
   background: radial-gradient(
     closest-side,
     rgb(255 232 170 / 0.75),

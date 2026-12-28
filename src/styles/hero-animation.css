@@ -1,4 +1,4 @@
-/* Стилі анімації та конфеті банера. Класи й елементи додає useHeroAnimation.js,
+/* Стилі появи тексту банера. Класи додає useHeroAnimation.js,
    тож без нього банер одразу показаний у фінальному стані. */
 
 /* Поки вантажаться шрифти й зображення */
@@ -8,64 +8,4 @@
 
 .hero--animating [data-hero] {
   will-change: transform, opacity;
-}
-
-.hero--interactive {
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* Значення --floor-* задає useHeroAnimation.js (FLOOR_Y, FLOOR_FADE) */
-.hero__confetti {
-  --floor: var(--floor-mobile);
-  --floor-mask: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 calc(var(--floor) - var(--floor-fade)),
-    transparent var(--floor)
-  );
-
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  -webkit-mask-image: var(--floor-mask);
-  mask-image: var(--floor-mask);
-}
-
-.hero__hint {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  font-size: 1.25rem;
-  line-height: 1;
-  pointer-events: none;
-  user-select: none;
-  animation: hero-hint 2.4s ease-in-out infinite;
-}
-
-@media (min-width: 768px) {
-  .hero__confetti {
-    --floor: var(--floor-desktop);
-  }
-
-  .hero__hint {
-    top: 24px;
-    right: 24px;
-    font-size: 1.5rem;
-  }
-}
-
-@keyframes hero-hint {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(0.9);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
 }

@@ -73,11 +73,14 @@ const images = [
   // Полотно 4840px, але товари лише посередині
   layer('fg-products-1920', `${LAYERS}/fg-products.webp.webp`, 300, { crop: 1920 }),
   layer('fg-products-2560', `${LAYERS}/fg-products.webp.webp`, 450, { crop: 2560 }),
+  layer('confetti', `${LAYERS}/Decor.webp`, 120),
   layer('spool-left', `${LAYERS}/Filament_1.webp`, 60),
   layer('spool-right', `${LAYERS}/Filament_2.webp`, 60),
   layer('shadow-left', `${LAYERS}/Shadow_1.webp`, 60),
   layer('shadow-right', `${LAYERS}/Shadow_2.webp`, 60),
   ...[375, 750].flatMap((width) => [
+    // Конфеті вертикального банера: різниця між Banner_750.png і версією без конфеті
+    layer(`confetti-mobile-${width}`, `${LAYERS}/confetti-750.webp`, 60, { resize: { width } }),
     layer(
       `bg-mobile-${width}`,
       [

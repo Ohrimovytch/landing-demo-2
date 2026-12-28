@@ -9,6 +9,9 @@ import clear2560 from '../../assets/optimized/hero/bg-2560.webp'
 import clear4840 from '../../assets/optimized/hero/bg-4840.webp'
 import products1920 from '../../assets/optimized/hero/fg-products-1920.webp'
 import products2560 from '../../assets/optimized/hero/fg-products-2560.webp'
+import confetti from '../../assets/optimized/hero/confetti.webp'
+import confettiMobile375 from '../../assets/optimized/hero/confetti-mobile-375.webp'
+import confettiMobile750 from '../../assets/optimized/hero/confetti-mobile-750.webp'
 import spoolLeft from '../../assets/optimized/hero/spool-left.webp'
 import spoolRight from '../../assets/optimized/hero/spool-right.webp'
 import shadowLeft from '../../assets/optimized/hero/shadow-left.webp'
@@ -67,6 +70,22 @@ const { pageLoaded, wideMedia } = useWideImage()
       >
     </picture>
     <div class="hero__scene">
+      <picture>
+        <source
+          :media="mobileOnly"
+          :srcset="`${confettiMobile375} 375w, ${confettiMobile750} 750w`"
+          sizes="100vw"
+          width="750"
+          height="1236"
+        >
+        <img
+          class="hero__confetti"
+          :src="confetti"
+          width="2128"
+          height="610"
+          alt=""
+        >
+      </picture>
       <picture>
         <source
           :media="mobileOnly"
@@ -184,6 +203,7 @@ const { pageLoaded, wideMedia } = useWideImage()
 }
 
 .hero__image,
+.hero__confetti,
 .hero__products {
   position: absolute;
   inset: 0;
@@ -276,6 +296,14 @@ const { pageLoaded, wideMedia } = useWideImage()
     position: absolute;
     inset: 0;
     clip-path: polygon(-100% 0, 47.14% 0, 47.14% 80%, 50.6% 100%, -100% 100%);
+  }
+
+  /* Місце з макета: 242px від лівого краю сцени. Правий край виходить за сцену 1920px */
+  .hero__confetti {
+    inset: 0 auto auto 12.6%;
+    width: 110.83%;
+    height: auto;
+    max-width: none;
   }
 
   .hero__layer {
