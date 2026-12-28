@@ -35,8 +35,8 @@ const images = [
   { from: 'WEBP/BG_1920.webp', to: 'BG_1920.webp', maxKb: 400 },
   { from: 'WEBP/BG_2560.webp', to: 'BG_2560.webp', maxKb: 700 },
   { from: 'WEBP/BG_4840.webp', to: 'BG_4840.webp', maxKb: 1500 },
-  // Літера «х» у назві оригіналу кирилична. Файл 750px завширшки, для екранів 2x
-  { from: 'WEBP/Banner_375 х2.png', to: 'Banner_375.webp', maxKb: 130 },
+  // Мобільний банер у 2x: 750px завширшки, для щільних екранів
+  { from: 'WEBP/Banner_750.png', to: 'Banner_375.webp', maxKb: 130 },
   { from: 'WEBP/Banner_1920.webp', to: 'Banner_1920.webp', maxKb: 400 },
   { from: 'WEBP/Banner_2560.webp', to: 'Banner_2560.webp', maxKb: 700 },
   { from: 'WEBP/Banner_4840.webp', to: 'Banner_4840.webp', maxKb: 1500 },
