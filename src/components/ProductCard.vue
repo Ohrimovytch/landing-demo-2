@@ -5,6 +5,8 @@ import { labels } from '../data/content.js'
 defineProps({
   product: { type: Object, required: true },
   featured: { type: Boolean, default: false },
+  // Кнопку сховано стилями каруселі: Tab її оминає
+  buyHidden: { type: Boolean, default: false },
 })
 </script>
 
@@ -44,6 +46,7 @@ defineProps({
       <a
         class="card__buy"
         :href="product.url"
+        :tabindex="buyHidden ? -1 : undefined"
         :aria-label="`${labels.buy}: ${product.name} ${labels.newTab}`"
         target="_blank"
         rel="noopener noreferrer"
@@ -172,7 +175,7 @@ defineProps({
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   .card--featured {
     display: grid;
     grid-template-columns: minmax(0, 285fr) minmax(0, 470fr);

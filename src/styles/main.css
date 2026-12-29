@@ -5,13 +5,14 @@
   --color-text: #fff;
   --color-text-dark: #010612;
   --color-text-answer: #111;
-  --color-pill: #41272a;
-  --color-pill-hover: #563439;
-  --color-pill-shade: #1c0a0c;
+  --pill-bg: #41272a;
+  --pill-bg-hover: #563439;
   --color-pill-border: #4b3438;
   --color-panel: #402629;
   --color-card: #f7f2e6;
   --color-card-border: #24151d;
+  --color-card-hover: #ffc1a7;
+  --color-card-border-hover: #ff5c2b;
   --color-faq: #13151b;
   --color-faq-hover: #1f222b;
   --color-faq-open: #f7f8fa;

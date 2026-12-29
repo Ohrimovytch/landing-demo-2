@@ -90,6 +90,13 @@ import { benefits, headings } from '../data/content.js'
   }
 }
 
+/* Картки ще вузькі: з повним розміром «VAT UE FAKTURY» заходить у відступ */
+@media (min-width: 768px) and (max-width: 823.98px) {
+  .benefit__value {
+    font-size: 3.125rem;
+  }
+}
+
 @media (min-width: 1440px) {
   .benefits {
     grid-template-columns: 342fr 464fr 342fr 464fr;

@@ -7,6 +7,9 @@ import ProductGrid from './components/ProductGrid.vue'
 import AboutShop from './components/AboutShop.vue'
 import BenefitList from './components/BenefitList.vue'
 import FaqList from './components/FaqList.vue'
+import { useUiMotion } from './composables/useUiMotion.js'
+
+useUiMotion()
 </script>
 
 <template>
